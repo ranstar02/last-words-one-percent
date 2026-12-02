@@ -24,6 +24,14 @@ def main():
     with open(OUTPUT_PATH, "w", encoding="utf-8") as f:
         f.write(LINE)
 
+    # Self-verification: read the file back and confirm a byte-exact
+    # round trip before reporting success.
+    with open(OUTPUT_PATH, "r", encoding="utf-8") as f:
+        written = f.read()
+    if written != LINE:
+        raise ValueError("round-trip check failed: entry.txt does not match LINE")
+    print(f"Wrote {len(LINE)} characters to {OUTPUT_PATH}; round-trip check passed.")
+
 
 if __name__ == "__main__":
     main()
